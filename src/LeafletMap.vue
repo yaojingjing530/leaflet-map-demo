@@ -57,6 +57,12 @@ onMounted(() => {
     console.warn('[LeafletMap] 瓦片加载失败，请检查网络连接')
   })
 
+  // 添加比例尺控件
+  L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map)
+
+  // 添加缩放控件
+  L.control.zoom({ position: 'topright' }).addTo(map)
+
   // 添加标记点并绑定弹窗
   L.marker(props.center)
     .addTo(map)
